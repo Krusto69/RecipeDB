@@ -1,0 +1,33 @@
+[
+  {
+    "name": "Chicken Teriyaki",
+    "description": "Japanese-style glazed chicken served with rice.",
+    "difficulty": "Easy",
+    "prep_time": 15,
+    "cook_time": 20,
+    "servings": 2,
+    "ingredients": [
+      {
+        "ingredient_name": "Chicken breast",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "ingredient_name": "Soy sauce",
+        "quantity": 50,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "instruction": "Cut the chicken into bite-sized pieces."
+      },
+      {
+        "step_number": 2,
+        "instruction": "Cook the chicken in a pan until browned."
+      }
+    ],
+    "tags": ["Japanese", "Dinner", "Chicken"]
+  }
+]
