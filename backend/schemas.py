@@ -52,6 +52,7 @@ class RecipeResponse(BaseModel):
     fibre: Decimal | None
     saturates: Decimal | None
     salt: Decimal | None
+    is_seeded: bool
 
 
 class IngredientCreate(BaseModel):

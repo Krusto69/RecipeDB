@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from sqlalchemy import (
     TIMESTAMP,
+    Boolean,
     CheckConstraint,
     ForeignKey,
     Integer,
@@ -38,6 +39,7 @@ class Recipe(Base):
     saturates: Mapped[Decimal | None] = mapped_column(Numeric, nullable=True)
     salt: Mapped[Decimal | None] = mapped_column(Numeric, nullable=True)
     image_path: Mapped[str | None] = mapped_column(Text, nullable=True)
+    is_seeded: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     # server_default is evaluated by PostgreSQL when a record is inserted.
     # onupdate tells SQLAlchemy to update this value when the ORM updates the record.

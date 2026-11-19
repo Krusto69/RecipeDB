@@ -94,3 +94,11 @@ def test_delete_recipe(client):
     assert get_response.status_code == 404
 
 
+def test_create_recipe_defaults_is_seeded_to_false(client):
+    response = client.post(
+        "/recipes/",
+        json={"name": "Chicken Teriyaki"}
+    )
+
+    assert response.status_code == 201
+    assert response.json()["is_seeded"] is False
