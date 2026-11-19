@@ -29,5 +29,347 @@
       }
     ],
     "tags": ["Japanese", "Dinner", "Chicken"]
+  },
+  {
+    "name": "Garlic Butter Chicken",
+    "description": "Pan-fried chicken with a rich garlic butter sauce.",
+    "difficulty": "Easy",
+    "prep_time": 10,
+    "cook_time": 20,
+    "servings": 2,
+    "ingredients": [
+      {"ingredient_name": "Chicken breast", "quantity": 2, "unit": "pieces"},
+      {"ingredient_name": "Butter", "quantity": 30, "unit": "g"},
+      {"ingredient_name": "Garlic", "quantity": 3, "unit": "cloves"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Season the chicken and heat a pan over medium heat."},
+      {"step_number": 2, "instruction": "Cook the chicken, then add butter and garlic. Spoon the sauce over the chicken."}
+    ],
+    "tags": ["Chicken", "Dinner", "Quick"]
+  },
+  {
+    "name": "Creamy Mushroom Pasta",
+    "description": "A simple pasta dish with mushrooms and cream.",
+    "difficulty": "Easy",
+    "prep_time": 10,
+    "cook_time": 15,
+    "servings": 2,
+    "ingredients": [
+      {"ingredient_name": "Pasta", "quantity": 200, "unit": "g"},
+      {"ingredient_name": "Mushrooms", "quantity": 150, "unit": "g"},
+      {"ingredient_name": "Double cream", "quantity": 100, "unit": "ml"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Boil the pasta until cooked."},
+      {"step_number": 2, "instruction": "Fry the mushrooms, stir in the cream and combine with the pasta."}
+    ],
+    "tags": ["Pasta", "Vegetarian", "Dinner"]
+  },
+  {
+    "name": "Honey Soy Salmon",
+    "description": "Salmon fillets glazed with honey and soy sauce.",
+    "difficulty": "Easy",
+    "prep_time": 5,
+    "cook_time": 15,
+    "servings": 2,
+    "ingredients": [
+      {"ingredient_name": "Salmon fillets", "quantity": 2, "unit": "pieces"},
+      {"ingredient_name": "Honey", "quantity": 20, "unit": "g"},
+      {"ingredient_name": "Soy sauce", "quantity": 30, "unit": "ml"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Mix the honey and soy sauce together."},
+      {"step_number": 2, "instruction": "Brush over the salmon and bake until cooked through."}
+    ],
+    "tags": ["Fish", "Dinner", "Asian"]
+  },
+  {
+    "name": "Banana Pancakes",
+    "description": "Fluffy pancakes made with ripe bananas.",
+    "difficulty": "Easy",
+    "prep_time": 5,
+    "cook_time": 10,
+    "servings": 2,
+    "ingredients": [
+      {"ingredient_name": "Banana", "quantity": 1, "unit": "piece"},
+      {"ingredient_name": "Eggs", "quantity": 2, "unit": "pieces"},
+      {"ingredient_name": "Plain flour", "quantity": 100, "unit": "g"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Mash the banana and mix with the eggs and flour."},
+      {"step_number": 2, "instruction": "Cook small portions in a lightly greased frying pan until golden."}
+    ],
+    "tags": ["Breakfast", "Sweet", "Vegetarian"]
+  },
+  {
+    "name": "Beef Chilli",
+    "description": "A warming chilli with beef, beans and tomatoes.",
+    "difficulty": "Medium",
+    "prep_time": 15,
+    "cook_time": 40,
+    "servings": 4,
+    "ingredients": [
+      {"ingredient_name": "Minced beef", "quantity": 500, "unit": "g"},
+      {"ingredient_name": "Kidney beans", "quantity": 400, "unit": "g"},
+      {"ingredient_name": "Chopped tomatoes", "quantity": 400, "unit": "g"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Brown the minced beef in a large saucepan."},
+      {"step_number": 2, "instruction": "Add the beans and tomatoes, then simmer until thickened."}
+    ],
+    "tags": ["Beef", "Dinner", "Spicy"]
+  },
+  {
+    "name": "Tomato Bruschetta",
+    "description": "Toasted bread topped with fresh tomato and basil.",
+    "difficulty": "Easy",
+    "prep_time": 10,
+    "cook_time": 5,
+    "servings": 2,
+    "ingredients": [
+      {"ingredient_name": "Baguette", "quantity": 1, "unit": "piece"},
+      {"ingredient_name": "Tomatoes", "quantity": 200, "unit": "g"},
+      {"ingredient_name": "Fresh basil", "quantity": 10, "unit": "g"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Dice the tomatoes and chop the basil."},
+      {"step_number": 2, "instruction": "Toast slices of baguette and spoon the tomato mixture on top."}
+    ],
+    "tags": ["Starter", "Vegetarian", "Italian"]
+  },
+  {
+    "name": "Chicken Fried Rice",
+    "description": "A quick fried rice with chicken and vegetables.",
+    "difficulty": "Easy",
+    "prep_time": 10,
+    "cook_time": 15,
+    "servings": 2,
+    "ingredients": [
+      {"ingredient_name": "Cooked rice", "quantity": 300, "unit": "g"},
+      {"ingredient_name": "Chicken breast", "quantity": 150, "unit": "g"},
+      {"ingredient_name": "Frozen peas", "quantity": 80, "unit": "g"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Dice and cook the chicken in a hot pan."},
+      {"step_number": 2, "instruction": "Add the rice and peas, stir-fry until hot and season to taste."}
+    ],
+    "tags": ["Chicken", "Rice", "Asian"]
+  },
+  {
+    "name": "Roasted Vegetable Soup",
+    "description": "A blended soup made with roasted seasonal vegetables.",
+    "difficulty": "Easy",
+    "prep_time": 15,
+    "cook_time": 35,
+    "servings": 4,
+    "ingredients": [
+      {"ingredient_name": "Carrots", "quantity": 200, "unit": "g"},
+      {"ingredient_name": "Red peppers", "quantity": 2, "unit": "pieces"},
+      {"ingredient_name": "Vegetable stock", "quantity": 750, "unit": "ml"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Chop the vegetables and roast until softened."},
+      {"step_number": 2, "instruction": "Add the vegetables to the stock, simmer briefly and blend until smooth."}
+    ],
+    "tags": ["Soup", "Vegetarian", "Lunch"]
+  },
+  {
+    "name": "Classic Beef Burgers",
+    "description": "Homemade beef patties served in toasted buns.",
+    "difficulty": "Medium",
+    "prep_time": 15,
+    "cook_time": 15,
+    "servings": 2,
+    "ingredients": [
+      {"ingredient_name": "Minced beef", "quantity": 300, "unit": "g"},
+      {"ingredient_name": "Burger buns", "quantity": 2, "unit": "pieces"},
+      {"ingredient_name": "Cheddar cheese", "quantity": 40, "unit": "g"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Shape the beef into two patties and season."},
+      {"step_number": 2, "instruction": "Cook the patties thoroughly, add cheese and serve in toasted buns."}
+    ],
+    "tags": ["Beef", "Burgers", "Dinner"]
+  },
+  {
+    "name": "Apple Crumble",
+    "description": "Warm baked apples topped with a buttery crumble.",
+    "difficulty": "Easy",
+    "prep_time": 15,
+    "cook_time": 30,
+    "servings": 4,
+    "ingredients": [
+      {"ingredient_name": "Apples", "quantity": 4, "unit": "pieces"},
+      {"ingredient_name": "Plain flour", "quantity": 120, "unit": "g"},
+      {"ingredient_name": "Butter", "quantity": 60, "unit": "g"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Peel and slice the apples, then place them in a baking dish."},
+      {"step_number": 2, "instruction": "Rub the butter into the flour, sprinkle over the apples and bake until golden."}
+    ],
+    "tags": ["Dessert", "Baking", "Sweet"]
+  },
+  {
+    "name": "Spinach and Feta Omelette",
+    "description": "A simple omelette filled with spinach and feta cheese.",
+    "difficulty": "Easy",
+    "prep_time": 5,
+    "cook_time": 8,
+    "servings": 1,
+    "ingredients": [
+      {"ingredient_name": "Eggs", "quantity": 3, "unit": "pieces"},
+      {"ingredient_name": "Spinach", "quantity": 40, "unit": "g"},
+      {"ingredient_name": "Feta cheese", "quantity": 30, "unit": "g"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Whisk the eggs and season lightly."},
+      {"step_number": 2, "instruction": "Cook the eggs in a frying pan, add spinach and feta, then fold."}
+    ],
+    "tags": ["Breakfast", "Vegetarian", "Quick"]
+  },
+  {
+    "name": "Lemon Garlic Prawns",
+    "description": "Juicy prawns cooked with garlic, lemon and parsley.",
+    "difficulty": "Easy",
+    "prep_time": 5,
+    "cook_time": 8,
+    "servings": 2,
+    "ingredients": [
+      {"ingredient_name": "Prawns", "quantity": 250, "unit": "g"},
+      {"ingredient_name": "Garlic", "quantity": 2, "unit": "cloves"},
+      {"ingredient_name": "Lemon juice", "quantity": 20, "unit": "ml"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Heat oil in a pan and gently cook the garlic."},
+      {"step_number": 2, "instruction": "Add the prawns and lemon juice, then cook until the prawns are opaque and cooked through."}
+    ],
+    "tags": ["Seafood", "Quick", "Dinner"]
+  },
+  {
+    "name": "Vegetable Curry",
+    "description": "A mild coconut curry packed with vegetables.",
+    "difficulty": "Medium",
+    "prep_time": 15,
+    "cook_time": 25,
+    "servings": 4,
+    "ingredients": [
+      {"ingredient_name": "Potatoes", "quantity": 200, "unit": "g"},
+      {"ingredient_name": "Cauliflower", "quantity": 200, "unit": "g"},
+      {"ingredient_name": "Coconut milk", "quantity": 400, "unit": "ml"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Chop the vegetables into bite-sized pieces."},
+      {"step_number": 2, "instruction": "Simmer the vegetables in coconut milk and curry paste until tender."}
+    ],
+    "tags": ["Curry", "Vegetarian", "Dinner"]
+  },
+  {
+    "name": "Chocolate Brownies",
+    "description": "Rich chocolate brownies with a soft centre.",
+    "difficulty": "Medium",
+    "prep_time": 15,
+    "cook_time": 25,
+    "servings": 8,
+    "ingredients": [
+      {"ingredient_name": "Dark chocolate", "quantity": 150, "unit": "g"},
+      {"ingredient_name": "Butter", "quantity": 100, "unit": "g"},
+      {"ingredient_name": "Caster sugar", "quantity": 150, "unit": "g"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Melt the chocolate and butter together, then stir in the sugar."},
+      {"step_number": 2, "instruction": "Add the remaining batter ingredients and bake until just set."}
+    ],
+    "tags": ["Dessert", "Chocolate", "Baking"]
+  },
+  {
+    "name": "Tuna Pasta Salad",
+    "description": "A cold pasta salad with tuna and sweetcorn.",
+    "difficulty": "Easy",
+    "prep_time": 10,
+    "cook_time": 10,
+    "servings": 2,
+    "ingredients": [
+      {"ingredient_name": "Pasta", "quantity": 180, "unit": "g"},
+      {"ingredient_name": "Tinned tuna", "quantity": 120, "unit": "g"},
+      {"ingredient_name": "Sweetcorn", "quantity": 80, "unit": "g"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Cook the pasta, drain and allow it to cool."},
+      {"step_number": 2, "instruction": "Mix with drained tuna, sweetcorn and your preferred dressing."}
+    ],
+    "tags": ["Lunch", "Fish", "Quick"]
+  },
+  {
+    "name": "Crispy Roast Potatoes",
+    "description": "Golden roast potatoes with a fluffy centre.",
+    "difficulty": "Easy",
+    "prep_time": 10,
+    "cook_time": 45,
+    "servings": 4,
+    "ingredients": [
+      {"ingredient_name": "Potatoes", "quantity": 800, "unit": "g"},
+      {"ingredient_name": "Olive oil", "quantity": 30, "unit": "ml"},
+      {"ingredient_name": "Salt", "quantity": 5, "unit": "g"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Peel and chop the potatoes, then parboil for 8 minutes."},
+      {"step_number": 2, "instruction": "Drain, roughen the edges, coat in oil and roast until crisp."}
+    ],
+    "tags": ["Side", "Vegetarian", "Potatoes"]
+  },
+  {
+    "name": "BBQ Pulled Pork Wraps",
+    "description": "Pulled pork mixed with barbecue sauce and served in wraps.",
+    "difficulty": "Medium",
+    "prep_time": 10,
+    "cook_time": 30,
+    "servings": 3,
+    "ingredients": [
+      {"ingredient_name": "Cooked pulled pork", "quantity": 300, "unit": "g"},
+      {"ingredient_name": "BBQ sauce", "quantity": 80, "unit": "ml"},
+      {"ingredient_name": "Tortilla wraps", "quantity": 3, "unit": "pieces"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Heat the pulled pork with the barbecue sauce."},
+      {"step_number": 2, "instruction": "Divide the pork between the wraps and add any preferred toppings."}
+    ],
+    "tags": ["Pork", "Lunch", "BBQ"]
+  },
+  {
+    "name": "Blueberry Overnight Oats",
+    "description": "A convenient breakfast prepared the night before.",
+    "difficulty": "Easy",
+    "prep_time": 5,
+    "cook_time": 0,
+    "servings": 1,
+    "ingredients": [
+      {"ingredient_name": "Rolled oats", "quantity": 50, "unit": "g"},
+      {"ingredient_name": "Milk", "quantity": 120, "unit": "ml"},
+      {"ingredient_name": "Blueberries", "quantity": 50, "unit": "g"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Combine the oats and milk in a container."},
+      {"step_number": 2, "instruction": "Stir in the blueberries, cover and refrigerate overnight."}
+    ],
+    "tags": ["Breakfast", "Vegetarian", "Meal Prep"]
+  },
+  {
+    "name": "Spicy Chickpea Tacos",
+    "description": "Vegetarian tacos filled with seasoned chickpeas.",
+    "difficulty": "Easy",
+    "prep_time": 10,
+    "cook_time": 15,
+    "servings": 2,
+    "ingredients": [
+      {"ingredient_name": "Chickpeas", "quantity": 400, "unit": "g"},
+      {"ingredient_name": "Taco seasoning", "quantity": 15, "unit": "g"},
+      {"ingredient_name": "Tortillas", "quantity": 4, "unit": "pieces"}
+    ],
+    "steps": [
+      {"step_number": 1, "instruction": "Drain the chickpeas and fry with the taco seasoning."},
+      {"step_number": 2, "instruction": "Spoon into warmed tortillas and add your favourite toppings."}
+    ],
+    "tags": ["Vegetarian", "Mexican", "Spicy"]
   }
 ]
