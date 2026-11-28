@@ -56,8 +56,9 @@ def seed_database():
     try:
         print(f"Loaded {len(recipes)} recipes.")
 
-        existing_names = {
-            name for (name,) in db.query(Recipe.name)
+        existing_recipes = {
+            recipe.name: recipe
+            for recipe in db.query(Recipe)
             .filter(Recipe.is_seeded.is_(True))
             .all()
         }
@@ -65,13 +66,14 @@ def seed_database():
         for recipe_data in recipes:
             recipe_name = recipe_data["name"]
 
-            if recipe_name in existing_names:
-                print(f"Skipping {recipe_name} - already exists.")
+            if recipe_name in existing_recipes:
+                existing_recipes[recipe_name].image_path = recipe_data.get("image_path")
+                print(f"Updated image for {recipe_name}.")
                 continue
 
             recipe = create_recipe(recipe_data, db)
             db.add(recipe)
-            existing_names.add(recipe_name)
+            existing_recipes[recipe_name] = recipe
 
         db.commit()
 

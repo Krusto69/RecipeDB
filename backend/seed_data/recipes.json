@@ -28,7 +28,8 @@
         "instruction": "Cook the chicken in a pan until browned."
       }
     ],
-    "tags": ["Japanese", "Dinner", "Chicken"]
+    "tags": ["Japanese", "Dinner", "Chicken"],
+    "image_path": "chicken-teriyaki.jpg"
   },
   {
     "name": "Garlic Butter Chicken",
@@ -46,7 +47,8 @@
       {"step_number": 1, "instruction": "Season the chicken and heat a pan over medium heat."},
       {"step_number": 2, "instruction": "Cook the chicken, then add butter and garlic. Spoon the sauce over the chicken."}
     ],
-    "tags": ["Chicken", "Dinner", "Quick"]
+    "tags": ["Chicken", "Dinner", "Quick"],
+    "image_path": "garlic-butter-chicken.jpg"
   },
   {
     "name": "Creamy Mushroom Pasta",
@@ -64,7 +66,8 @@
       {"step_number": 1, "instruction": "Boil the pasta until cooked."},
       {"step_number": 2, "instruction": "Fry the mushrooms, stir in the cream and combine with the pasta."}
     ],
-    "tags": ["Pasta", "Vegetarian", "Dinner"]
+    "tags": ["Pasta", "Vegetarian", "Dinner"],
+    "image_path": "creamy-mushroom-pasta.jpg"
   },
   {
     "name": "Honey Soy Salmon",
@@ -82,7 +85,8 @@
       {"step_number": 1, "instruction": "Mix the honey and soy sauce together."},
       {"step_number": 2, "instruction": "Brush over the salmon and bake until cooked through."}
     ],
-    "tags": ["Fish", "Dinner", "Asian"]
+    "tags": ["Fish", "Dinner", "Asian"],
+    "image_path": "honey-soy-salmon.jpg"
   },
   {
     "name": "Banana Pancakes",
@@ -100,7 +104,8 @@
       {"step_number": 1, "instruction": "Mash the banana and mix with the eggs and flour."},
       {"step_number": 2, "instruction": "Cook small portions in a lightly greased frying pan until golden."}
     ],
-    "tags": ["Breakfast", "Sweet", "Vegetarian"]
+    "tags": ["Breakfast", "Sweet", "Vegetarian"],
+    "image_path": "banana-pancakes.jpg"
   },
   {
     "name": "Beef Chilli",
@@ -118,7 +123,8 @@
       {"step_number": 1, "instruction": "Brown the minced beef in a large saucepan."},
       {"step_number": 2, "instruction": "Add the beans and tomatoes, then simmer until thickened."}
     ],
-    "tags": ["Beef", "Dinner", "Spicy"]
+    "tags": ["Beef", "Dinner", "Spicy"],
+    "image_path": "beef-chilli.jpg"
   },
   {
     "name": "Tomato Bruschetta",
@@ -136,7 +142,8 @@
       {"step_number": 1, "instruction": "Dice the tomatoes and chop the basil."},
       {"step_number": 2, "instruction": "Toast slices of baguette and spoon the tomato mixture on top."}
     ],
-    "tags": ["Starter", "Vegetarian", "Italian"]
+    "tags": ["Starter", "Vegetarian", "Italian"],
+    "image_path": "tomato-bruschetta.jpg"
   },
   {
     "name": "Chicken Fried Rice",
@@ -154,7 +161,8 @@
       {"step_number": 1, "instruction": "Dice and cook the chicken in a hot pan."},
       {"step_number": 2, "instruction": "Add the rice and peas, stir-fry until hot and season to taste."}
     ],
-    "tags": ["Chicken", "Rice", "Asian"]
+    "tags": ["Chicken", "Rice", "Asian"],
+    "image_path": "chicken-fried-rice.jpg"
   },
   {
     "name": "Roasted Vegetable Soup",
@@ -172,7 +180,8 @@
       {"step_number": 1, "instruction": "Chop the vegetables and roast until softened."},
       {"step_number": 2, "instruction": "Add the vegetables to the stock, simmer briefly and blend until smooth."}
     ],
-    "tags": ["Soup", "Vegetarian", "Lunch"]
+    "tags": ["Soup", "Vegetarian", "Lunch"],
+    "image_path": "roasted-vegetable-soup.jpg"
   },
   {
     "name": "Classic Beef Burgers",
@@ -190,7 +199,8 @@
       {"step_number": 1, "instruction": "Shape the beef into two patties and season."},
       {"step_number": 2, "instruction": "Cook the patties thoroughly, add cheese and serve in toasted buns."}
     ],
-    "tags": ["Beef", "Burgers", "Dinner"]
+    "tags": ["Beef", "Burgers", "Dinner"],
+    "image_path": "classic-beef-burgers.jpg"
   },
   {
     "name": "Apple Crumble",
@@ -208,7 +218,8 @@
       {"step_number": 1, "instruction": "Peel and slice the apples, then place them in a baking dish."},
       {"step_number": 2, "instruction": "Rub the butter into the flour, sprinkle over the apples and bake until golden."}
     ],
-    "tags": ["Dessert", "Baking", "Sweet"]
+    "tags": ["Dessert", "Baking", "Sweet"],
+    "image_path": "apple-crunmble.jpg"
   },
   {
     "name": "Spinach and Feta Omelette",
@@ -226,7 +237,8 @@
       {"step_number": 1, "instruction": "Whisk the eggs and season lightly."},
       {"step_number": 2, "instruction": "Cook the eggs in a frying pan, add spinach and feta, then fold."}
     ],
-    "tags": ["Breakfast", "Vegetarian", "Quick"]
+    "tags": ["Breakfast", "Vegetarian", "Quick"],
+    "image_path": "spinach-feta-omelette.jpg"
   },
   {
     "name": "Lemon Garlic Prawns",
@@ -244,7 +256,8 @@
       {"step_number": 1, "instruction": "Heat oil in a pan and gently cook the garlic."},
       {"step_number": 2, "instruction": "Add the prawns and lemon juice, then cook until the prawns are opaque and cooked through."}
     ],
-    "tags": ["Seafood", "Quick", "Dinner"]
+    "tags": ["Seafood", "Quick", "Dinner"],
+    "image_path": "lemon-garlic-prawns.jpg"
   },
   {
     "name": "Vegetable Curry",
@@ -262,7 +275,8 @@
       {"step_number": 1, "instruction": "Chop the vegetables into bite-sized pieces."},
       {"step_number": 2, "instruction": "Simmer the vegetables in coconut milk and curry paste until tender."}
     ],
-    "tags": ["Curry", "Vegetarian", "Dinner"]
+    "tags": ["Curry", "Vegetarian", "Dinner"],
+    "image_path": "vegetable-curry.jpg"
   },
   {
     "name": "Chocolate Brownies",
@@ -280,7 +294,8 @@
       {"step_number": 1, "instruction": "Melt the chocolate and butter together, then stir in the sugar."},
       {"step_number": 2, "instruction": "Add the remaining batter ingredients and bake until just set."}
     ],
-    "tags": ["Dessert", "Chocolate", "Baking"]
+    "tags": ["Dessert", "Chocolate", "Baking"],
+    "image_path": "chocolate-brownies.jpg"
   },
   {
     "name": "Tuna Pasta Salad",
@@ -298,7 +313,8 @@
       {"step_number": 1, "instruction": "Cook the pasta, drain and allow it to cool."},
       {"step_number": 2, "instruction": "Mix with drained tuna, sweetcorn and your preferred dressing."}
     ],
-    "tags": ["Lunch", "Fish", "Quick"]
+    "tags": ["Lunch", "Fish", "Quick"],
+    "image_path": "tuna-pasta-salad.jpg"
   },
   {
     "name": "Crispy Roast Potatoes",
@@ -316,7 +332,8 @@
       {"step_number": 1, "instruction": "Peel and chop the potatoes, then parboil for 8 minutes."},
       {"step_number": 2, "instruction": "Drain, roughen the edges, coat in oil and roast until crisp."}
     ],
-    "tags": ["Side", "Vegetarian", "Potatoes"]
+    "tags": ["Side", "Vegetarian", "Potatoes"],
+    "image_path": "crispy-roasted-potatoes.jpg"
   },
   {
     "name": "BBQ Pulled Pork Wraps",
@@ -334,7 +351,8 @@
       {"step_number": 1, "instruction": "Heat the pulled pork with the barbecue sauce."},
       {"step_number": 2, "instruction": "Divide the pork between the wraps and add any preferred toppings."}
     ],
-    "tags": ["Pork", "Lunch", "BBQ"]
+    "tags": ["Pork", "Lunch", "BBQ"],
+    "image_path": "bbq-puuled-pork-wraps.jpg"
   },
   {
     "name": "Blueberry Overnight Oats",
@@ -352,7 +370,8 @@
       {"step_number": 1, "instruction": "Combine the oats and milk in a container."},
       {"step_number": 2, "instruction": "Stir in the blueberries, cover and refrigerate overnight."}
     ],
-    "tags": ["Breakfast", "Vegetarian", "Meal Prep"]
+    "tags": ["Breakfast", "Vegetarian", "Meal Prep"],
+    "image_path": "blueberry-overnight-oats.jpg"
   },
   {
     "name": "Spicy Chickpea Tacos",
@@ -370,6 +389,7 @@
       {"step_number": 1, "instruction": "Drain the chickpeas and fry with the taco seasoning."},
       {"step_number": 2, "instruction": "Spoon into warmed tortillas and add your favourite toppings."}
     ],
-    "tags": ["Vegetarian", "Mexican", "Spicy"]
+    "tags": ["Vegetarian", "Mexican", "Spicy"],
+    "image_path": "spicy-chickpea-tacos.jpg"
   }
 ]

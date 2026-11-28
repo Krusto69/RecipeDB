@@ -17,6 +17,7 @@ class RecipeCreate(BaseModel):
     fibre: Decimal | None = None
     saturates: Decimal | None = None
     salt: Decimal | None = None
+    image_path: str | None
 
 
 class RecipeUpdate(BaseModel):
@@ -33,7 +34,23 @@ class RecipeUpdate(BaseModel):
     fibre: Decimal | None = None
     saturates: Decimal | None = None
     salt: Decimal | None = None
+    image_path: str | None
 
+
+class TagResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+
+
+class IngredientResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    ingredient_name: str
+    quantity: Decimal | None
+    unit: str | None
 
 class RecipeResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -52,7 +69,10 @@ class RecipeResponse(BaseModel):
     fibre: Decimal | None
     saturates: Decimal | None
     salt: Decimal | None
+    image_path: str | None
     is_seeded: bool
+    tags: list[TagResponse]
+    ingredients: list[IngredientResponse]
 
 
 class IngredientCreate(BaseModel):
@@ -64,14 +84,6 @@ class IngredientUpdate(BaseModel):
     ingredient_name: str | None = None
     quantity: Decimal | None = None
     unit: str | None = None
-
-class IngredientResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: int
-    ingredient_name: str
-    quantity: Decimal | None
-    unit: str | None
 
 class StepCreate(BaseModel):
     step_number: int
@@ -97,13 +109,6 @@ class TagCreate(BaseModel):
 
 class TagUpdate(BaseModel):
     name: str | None = None
-
-
-class TagResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: int
-    name: str
 
 
 class RatingCreate(BaseModel):
