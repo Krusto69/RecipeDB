@@ -17,7 +17,7 @@ class RecipeCreate(BaseModel):
     fibre: Decimal | None = None
     saturates: Decimal | None = None
     salt: Decimal | None = None
-    image_path: str | None
+    image_path: str | None = None
 
 
 class RecipeUpdate(BaseModel):
@@ -34,7 +34,7 @@ class RecipeUpdate(BaseModel):
     fibre: Decimal | None = None
     saturates: Decimal | None = None
     salt: Decimal | None = None
-    image_path: str | None
+    image_path: str | None = None
 
 
 class TagResponse(BaseModel):
