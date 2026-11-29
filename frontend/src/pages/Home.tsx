@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { getRecipes } from "../services/recipes";
 import type { Recipe } from "../types/Recipe";
@@ -9,7 +8,7 @@ function Home() {
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    getRecipes().then(data => {
+    getRecipes().then((data) => {
       setRecipes(data);
     });
   }, []);
@@ -24,7 +23,7 @@ function Home() {
       .includes(query);
 
     const matchesIngredients = recipe.ingredients.some((ingredient) =>
-      ingredient.ingredient_name.toLowerCase().includes(query)
+      ingredient.ingredient_name.toLowerCase().includes(query),
     );
 
     return matchesName || matchesDescription || matchesIngredients;

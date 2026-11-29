@@ -319,7 +319,7 @@ function Explore() {
                     );
                   }}
                 >
-                  {difficulty} ×
+                  {difficulty} x
                 </button>
               ))}
 
@@ -332,7 +332,7 @@ function Explore() {
                     );
                   }}
                 >
-                  Prep: {time} ×
+                  Prep: {time} x
                 </button>
               ))}
 
@@ -345,7 +345,7 @@ function Explore() {
                     );
                   }}
                 >
-                  Cook: {time} ×
+                  Cook: {time} x
                 </button>
               ))}
 
@@ -358,7 +358,7 @@ function Explore() {
                     );
                   }}
                 >
-                  Servings: {servings} ×
+                  Servings: {servings} x
                 </button>
               ))}
             </div>
