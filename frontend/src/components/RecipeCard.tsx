@@ -14,7 +14,7 @@ function RecipeCard({ recipe }: RecipeCardProps) {
           className="recipe-image"
         />
       )}
-      
+
       <div className="recipe-info">
         <h2>{recipe.name}</h2>
         <div className="recipe-description">
