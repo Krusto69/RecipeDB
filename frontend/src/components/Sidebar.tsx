@@ -20,7 +20,7 @@ function Sidebar() {
             <Link to="/saved">Saved Recipes</Link>
           </li>
           <li>
-            <Link to="/create">Create Recipe</Link>
+            <Link to="/create-recipe">Create Recipe</Link>
           </li>
         </ul>
       </nav>

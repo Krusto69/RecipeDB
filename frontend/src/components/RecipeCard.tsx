@@ -1,3 +1,4 @@
+import { getImageUrl } from "../services/images";
 import type { Recipe } from "../types/Recipe";
 
 interface RecipeCardProps {
@@ -9,7 +10,7 @@ function RecipeCard({ recipe }: RecipeCardProps) {
     <div className="recipe-card">
       {recipe.image_path && (
         <img
-          src={`/images/${recipe.image_path}`}
+          src={getImageUrl(recipe)}
           alt={recipe.name}
           className="recipe-image"
         />
