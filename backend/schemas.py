@@ -3,6 +3,17 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field
 
 
+class IngredientCreate(BaseModel):
+    ingredient_name: str
+    quantity: Decimal | None = None
+    unit: str | None = None
+
+
+class StepCreate(BaseModel):
+    step_number: int
+    instruction: str
+
+
 class RecipeCreate(BaseModel):
     name: str
     difficulty: str | None = None
@@ -18,6 +29,9 @@ class RecipeCreate(BaseModel):
     saturates: Decimal | None = None
     salt: Decimal | None = None
     image_path: str | None = None
+    ingredients: list[IngredientCreate] = Field(default_factory=list)
+    steps: list[StepCreate] = Field(default_factory=list)
+    tags: list[str] = Field(default_factory=list)
 
 
 class RecipeUpdate(BaseModel):
@@ -35,6 +49,9 @@ class RecipeUpdate(BaseModel):
     saturates: Decimal | None = None
     salt: Decimal | None = None
     image_path: str | None = None
+    ingredients: list[IngredientCreate] | None = None
+    steps: list[StepCreate] | None = None
+    tags: list[str] | None = None
 
 
 class TagResponse(BaseModel):
@@ -51,6 +68,15 @@ class IngredientResponse(BaseModel):
     ingredient_name: str
     quantity: Decimal | None
     unit: str | None
+
+
+class StepResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    step_number: int
+    instruction: str
+
 
 class RecipeResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -73,34 +99,18 @@ class RecipeResponse(BaseModel):
     is_seeded: bool
     tags: list[TagResponse]
     ingredients: list[IngredientResponse]
+    steps: list[StepResponse]
 
-
-class IngredientCreate(BaseModel):
-    ingredient_name: str
-    quantity: Decimal | None = None
-    unit: str | None = None
 
 class IngredientUpdate(BaseModel):
     ingredient_name: str | None = None
     quantity: Decimal | None = None
     unit: str | None = None
 
-class StepCreate(BaseModel):
-    step_number: int
-    instruction: str
-
 
 class StepUpdate(BaseModel):
     step_number: int | None = None
     instruction: str | None = None
-
-
-class StepResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: int
-    step_number: int
-    instruction: str
 
 
 class TagCreate(BaseModel):

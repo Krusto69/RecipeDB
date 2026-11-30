@@ -3,22 +3,41 @@ from sqlalchemy.orm import Session
 
 from backend.database import SessionLocal
 from backend.dependencies import get_db
-from backend.models import Recipe
+from backend.models import Recipe, RecipeIngredient, RecipeStep, Tag
 from backend.schemas import RecipeCreate, RecipeResponse, RecipeUpdate
 
 router = APIRouter()
 
 
-
-
 # CREATE
 @router.post("/recipes", response_model=RecipeResponse, status_code=201)
 def create_recipe(recipe: RecipeCreate, db: Session = Depends(get_db)):
-    db_recipe = Recipe(**recipe.model_dump())#?
+    recipe_data = recipe.model_dump(exclude={"ingredients", "steps", "tags"})
 
-    db.add(db_recipe)
-    db.commit()
-    db.refresh(db_recipe)#?
+    db_recipe = Recipe(**recipe_data)
+
+    db_recipe.ingredients = [
+        RecipeIngredient(**ingredient.model_dump()) for ingredient in recipe.ingredients
+    ]
+
+    db_recipe.steps = [RecipeStep(**step.model_dump()) for step in recipe.steps]
+
+    for tag_name in recipe.tags:
+        tag = db.query(Tag).filter(Tag.name == tag_name).first()
+
+        if not tag:
+            tag = Tag(name=tag_name)
+            db.add(tag)
+
+        db_recipe.tags.append(tag)
+
+    try:
+        db.add(db_recipe)
+        db.commit()
+        db.refresh(db_recipe)
+    except Exception:
+        db.rollback()
+        raise
 
     return db_recipe
 
