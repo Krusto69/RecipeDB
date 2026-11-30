@@ -14,14 +14,10 @@ def load_recipes():
 
 def create_recipe(recipe_data, db):
     ingredients = [
-        RecipeIngredient(**ingredient)
-        for ingredient in recipe_data["ingredients"]
+        RecipeIngredient(**ingredient) for ingredient in recipe_data["ingredients"]
     ]
 
-    steps = [
-        RecipeStep(**step)
-        for step in recipe_data["steps"]
-    ]
+    steps = [RecipeStep(**step) for step in recipe_data["steps"]]
 
     tags = []
 
@@ -43,7 +39,8 @@ def create_recipe(recipe_data, db):
         is_seeded=True,
         ingredients=ingredients,
         steps=steps,
-        tags=tags
+        tags=tags,
+        image_path=recipe_data.get("image_path"),
     )
 
     return recipe
@@ -58,9 +55,7 @@ def seed_database():
 
         existing_recipes = {
             recipe.name: recipe
-            for recipe in db.query(Recipe)
-            .filter(Recipe.is_seeded.is_(True))
-            .all()
+            for recipe in db.query(Recipe).filter(Recipe.is_seeded.is_(True)).all()
         }
 
         for recipe_data in recipes:
@@ -85,8 +80,5 @@ def seed_database():
         db.close()
 
 
-
-
 if __name__ == "__main__":
     seed_database()
-
