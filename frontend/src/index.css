@@ -543,3 +543,70 @@ button {
     width: 100%;
   }
 }
+
+.success-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.success-modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.success-modal h2 {
+  margin-bottom: 0.75rem;
+}
+
+.success-modal p {
+  margin-bottom: 1.5rem;
+  color: #666;
+}
+
+.success-modal button {
+  width: 100%;
+}
+
+.error-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.error-modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.error-modal h2 {
+  margin-bottom: 0.75rem;
+  color: #dc3545;
+}
+
+.error-modal p {
+  margin-bottom: 1.5rem;
+  color: #666;
+}
+
+.error-modal button {
+  width: 100%;
+}

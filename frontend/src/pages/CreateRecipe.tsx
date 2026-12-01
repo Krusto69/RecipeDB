@@ -2,8 +2,13 @@ import { useState } from "react";
 import { createRecipe } from "../services/recipes";
 import type { CreateRecipeData } from "../types/Recipe";
 import { uploadImage, deleteImage } from "../services/images";
+import { useNavigate } from "react-router-dom";
 
 function CreateRecipe() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [steps, setSteps] = useState([""]);
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -85,6 +90,7 @@ function CreateRecipe() {
     }
 
     try {
+      setIsSubmitting(true);
       const recipeData: CreateRecipeData = {
         name,
         difficulty: difficulty || null,
@@ -119,15 +125,18 @@ function CreateRecipe() {
         tags,
         image_path: imagePath || null,
       };
-
-      const createdRecipe = await createRecipe(recipeData);
-
-      console.log("Recipe created:", createdRecipe);
+      await createRecipe(recipeData);
+      setShowSuccess(true);
     } catch (error) {
       console.error("Failed to create recipe:", error);
+      setErrorMessage(
+        "Something went wrong while creating your recipe. Please try again.",
+      );
       if (imagePath) {
         await deleteImage(imagePath);
       }
+    } finally {
+      setIsSubmitting(false);
     }
   };
   return (
@@ -489,9 +498,29 @@ function CreateRecipe() {
             Cancel
           </button>
 
-          <button type="submit">Save Recipe</button>
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Saving..." : "Save Recipe"}
+          </button>
         </div>
       </form>
+      {showSuccess && (
+        <div className="success-modal-overlay">
+          <div className="success-modal">
+            <h2>Recipe created successfully!</h2>
+            <p>Your recipe has been saved to your collection.</p>
+            <button onClick={() => navigate("/")}>Back to Home</button>
+          </div>
+        </div>
+      )}
+      {errorMessage && (
+        <div className="error-modal-overlay">
+          <div className="error-modal">
+            <h2>Something went wrong</h2>
+            <p>{errorMessage}</p>
+            <button onClick={() => setErrorMessage(null)}>Try Again</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
