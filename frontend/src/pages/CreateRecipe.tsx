@@ -84,13 +84,12 @@ function CreateRecipe() {
     e.preventDefault();
     let imagePath: string | null = null;
 
-    if (image) {
-      const uploadedImage = await uploadImage(image);
-      imagePath = uploadedImage.image_path;
-    }
-
     try {
       setIsSubmitting(true);
+      if (image) {
+        const uploadedImage = await uploadImage(image);
+        imagePath = uploadedImage.image_path;
+      }
       const recipeData: CreateRecipeData = {
         name,
         difficulty: difficulty || null,
