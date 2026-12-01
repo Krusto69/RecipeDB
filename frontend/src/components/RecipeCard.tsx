@@ -1,11 +1,24 @@
 import { getImageUrl } from "../services/images";
 import type { Recipe } from "../types/Recipe";
+import { useState } from "react";
+import DeleteRecipeModal from "./DeleteRecipeModal.tsx";
 
 interface RecipeCardProps {
   recipe: Recipe;
+  showView?: boolean;
+  showEdit?: boolean;
+  showDelete?: boolean;
+  onDelete: (recipeId: number) => void;
 }
 
-function RecipeCard({ recipe }: RecipeCardProps) {
+function RecipeCard({
+  recipe,
+  showView = false,
+  showEdit = false,
+  showDelete = false,
+  onDelete,
+}: RecipeCardProps) {
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
   return (
     <div className="recipe-card">
       {recipe.image_path && (
@@ -28,7 +41,21 @@ function RecipeCard({ recipe }: RecipeCardProps) {
           <p>Cook-time: {recipe.cook_time}</p>
           <p>Servings: {recipe.servings}</p>
         </div>
+        <div className="recipe-actions">
+          {showView && <button>View</button>}
+          {showEdit && <button>Edit</button>}
+          {showDelete && (
+            <button onClick={() => setShowDeleteModal(true)}>Delete</button>
+          )}
+        </div>
       </div>
+      {showDeleteModal && (
+        <DeleteRecipeModal
+          recipe={recipe}
+          onClose={() => setShowDeleteModal(false)}
+          onDelete={onDelete}
+        />
+      )}
     </div>
   );
 }

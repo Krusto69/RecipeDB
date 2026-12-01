@@ -503,8 +503,8 @@ function CreateRecipe() {
         </div>
       </form>
       {showSuccess && (
-        <div className="success-modal-overlay">
-          <div className="success-modal">
+        <div className="modal-overlay">
+          <div className="modal success-modal">
             <h2>Recipe created successfully!</h2>
             <p>Your recipe has been saved to your collection.</p>
             <button onClick={() => navigate("/")}>Back to Home</button>
@@ -512,8 +512,8 @@ function CreateRecipe() {
         </div>
       )}
       {errorMessage && (
-        <div className="error-modal-overlay">
-          <div className="error-modal">
+        <div className="modal-overlay">
+          <div className="modal error-modal">
             <h2>Something went wrong</h2>
             <p>{errorMessage}</p>
             <button onClick={() => setErrorMessage(null)}>Try Again</button>

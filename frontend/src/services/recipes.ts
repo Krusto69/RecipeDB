@@ -1,8 +1,11 @@
 import api from "./api";
 import type { CreateRecipeData, Recipe } from "../types/Recipe";
 
-export async function getRecipes() {
-  const response = await api.get("/recipes/");
+export async function getRecipes(isSeeded?: boolean) {
+  const response = await api.get("/recipes/", {
+    params: isSeeded !== undefined ? { is_seeded: isSeeded } : {},
+  });
+
   return response.data;
 }
 
@@ -13,3 +16,7 @@ export const createRecipe = async (
 
   return response.data;
 };
+
+export async function deleteRecipe(recipeId: number): Promise<void> {
+  await api.delete(`/recipes/${recipeId}`);
+}

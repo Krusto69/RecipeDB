@@ -544,7 +544,7 @@ button {
   }
 }
 
-.success-modal-overlay {
+.modal-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
@@ -554,7 +554,7 @@ button {
   z-index: 1000;
 }
 
-.success-modal {
+.modal {
   background: white;
   padding: 2rem;
   border-radius: 12px;
@@ -564,37 +564,13 @@ button {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
-.success-modal h2 {
+.modal h2 {
   margin-bottom: 0.75rem;
 }
 
-.success-modal p {
+.modal p {
   margin-bottom: 1.5rem;
   color: #666;
-}
-
-.success-modal button {
-  width: 100%;
-}
-
-.error-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-}
-
-.error-modal {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
-  width: 90%;
-  max-width: 400px;
-  text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .error-modal h2 {
@@ -602,11 +578,42 @@ button {
   color: #dc3545;
 }
 
-.error-modal p {
-  margin-bottom: 1.5rem;
-  color: #666;
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: #888;
+  text-align: center;
 }
 
-.error-modal button {
-  width: 100%;
+.empty-state h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  opacity: 0.5;
+}
+
+.empty-state a {
+  color: inherit;
+  text-decoration: underline;
+  margin-top: 10px;
+}
+
+.recipe-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.recipe-actions button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.recipe-actions button:hover {
+  opacity: 0.8;
 }

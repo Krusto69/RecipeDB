@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from backend.database import SessionLocal
 from backend.dependencies import get_db
 from backend.models import Recipe, RecipeIngredient, RecipeStep, Tag
+from backend.routers.images import delete_image
 from backend.schemas import RecipeCreate, RecipeResponse, RecipeUpdate
 
 router = APIRouter()
@@ -44,8 +45,16 @@ def create_recipe(recipe: RecipeCreate, db: Session = Depends(get_db)):
 
 # READ ALL
 @router.get("/recipes", response_model=list[RecipeResponse])
-def get_recipes(db: Session = Depends(get_db)):
-    return db.query(Recipe).all()
+def get_recipes(
+    is_seeded: bool | None = None,
+    db: Session = Depends(get_db),
+):
+    query = db.query(Recipe)
+
+    if is_seeded is not None:
+        query = query.filter(Recipe.is_seeded == is_seeded)
+
+    return query.all()
 
 
 # READ ONE
@@ -89,6 +98,9 @@ def delete_recipe(recipe_id: int, db: Session = Depends(get_db)):
 
     if recipe is None:
         raise HTTPException(status_code=404, detail="Recipe not found")
+
+    if recipe.image_path:
+        delete_image(recipe.image_path)
 
     db.delete(recipe)
     db.commit()
