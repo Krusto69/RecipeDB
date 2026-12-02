@@ -2,6 +2,7 @@ import { getImageUrl } from "../services/images";
 import type { Recipe } from "../types/Recipe";
 import { useState } from "react";
 import DeleteRecipeModal from "./DeleteRecipeModal.tsx";
+import { useNavigate } from "react-router-dom";
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -19,6 +20,7 @@ function RecipeCard({
   onDelete,
 }: RecipeCardProps) {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const navigate = useNavigate();
   return (
     <div className="recipe-card">
       {recipe.image_path && (
@@ -42,7 +44,11 @@ function RecipeCard({
           <p>Servings: {recipe.servings}</p>
         </div>
         <div className="recipe-actions">
-          {showView && <button>View</button>}
+          {showView && (
+            <button onClick={() => navigate(`/recipes/${recipe.id}`)}>
+              View
+            </button>
+          )}
           {showEdit && <button>Edit</button>}
           {showDelete && (
             <button onClick={() => setShowDeleteModal(true)}>Delete</button>

@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import Home from "../pages/Home";
 import { getRecipes } from "../services/recipes";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
 
 vi.mock("../services/recipes", () => ({
   getRecipes: vi.fn(),
@@ -33,7 +34,11 @@ describe("Home page", () => {
       },
     ]);
 
-    render(<Home />);
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
 
     expect(await screen.findByText("Chicken Teriyaki")).toBeInTheDocument();
   });
@@ -84,7 +89,11 @@ describe("Home page", () => {
 
     const user = userEvent.setup();
 
-    render(<Home />);
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
 
     const searchInput = screen.getByPlaceholderText("Search recipes...");
 
@@ -140,7 +149,11 @@ describe("Home page", () => {
 
     const user = userEvent.setup();
 
-    render(<Home />);
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
 
     await user.type(
       screen.getByPlaceholderText("Search recipes..."),
@@ -204,7 +217,11 @@ describe("Home page", () => {
 
     const user = userEvent.setup();
 
-    render(<Home />);
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
 
     await user.type(
       screen.getByPlaceholderText("Search recipes..."),
@@ -241,7 +258,11 @@ describe("Home page", () => {
 
     const user = userEvent.setup();
 
-    render(<Home />);
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
 
     await user.type(
       screen.getByPlaceholderText("Search recipes..."),
@@ -277,7 +298,11 @@ describe("Home page", () => {
 
     const user = userEvent.setup();
 
-    render(<Home />);
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
 
     await user.type(
       screen.getByPlaceholderText("Search recipes..."),

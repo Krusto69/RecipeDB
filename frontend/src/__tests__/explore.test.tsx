@@ -4,6 +4,7 @@ import Explore from "../pages/Explore";
 import { getRecipes } from "../services/recipes";
 import { getTags } from "../services/tags";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
 
 vi.mock("../services/recipes", () => ({
   getRecipes: vi.fn(),
@@ -40,7 +41,11 @@ describe("Explore page", () => {
 
     vi.mocked(getTags).mockResolvedValue([]);
 
-    render(<Explore />);
+    render(
+      <MemoryRouter>
+        <Explore />
+      </MemoryRouter>,
+    );
 
     expect(await screen.findByText("Chicken Teriyaki")).toBeInTheDocument();
   });
@@ -93,7 +98,11 @@ describe("Explore page", () => {
 
     const user = userEvent.setup();
 
-    render(<Explore />);
+    render(
+      <MemoryRouter>
+        <Explore />
+      </MemoryRouter>,
+    );
 
     await user.type(
       screen.getByPlaceholderText("Search recipes..."),
@@ -151,7 +160,11 @@ describe("Explore page", () => {
 
     const user = userEvent.setup();
 
-    render(<Explore />);
+    render(
+      <MemoryRouter>
+        <Explore />
+      </MemoryRouter>,
+    );
 
     await user.type(
       screen.getByPlaceholderText("Search recipes..."),
@@ -216,7 +229,11 @@ describe("Explore page", () => {
 
     const user = userEvent.setup();
 
-    render(<Explore />);
+    render(
+      <MemoryRouter>
+        <Explore />
+      </MemoryRouter>,
+    );
 
     await user.type(
       screen.getByPlaceholderText("Search recipes..."),
@@ -274,7 +291,11 @@ describe("Explore page", () => {
 
     const user = userEvent.setup();
 
-    render(<Explore />);
+    render(
+      <MemoryRouter>
+        <Explore />
+      </MemoryRouter>,
+    );
 
     await user.click(screen.getByRole("button", { name: "Filters" }));
 
@@ -331,7 +352,11 @@ describe("Explore page", () => {
 
     const user = userEvent.setup();
 
-    render(<Explore />);
+    render(
+      <MemoryRouter>
+        <Explore />
+      </MemoryRouter>,
+    );
 
     await user.click(screen.getByRole("button", { name: "Filters" }));
     await user.click(screen.getByLabelText("Under 15 min"));
@@ -387,7 +412,11 @@ describe("Explore page", () => {
 
     const user = userEvent.setup();
 
-    render(<Explore />);
+    render(
+      <MemoryRouter>
+        <Explore />
+      </MemoryRouter>,
+    );
 
     await user.click(screen.getByRole("button", { name: "Filters" }));
     await user.click(screen.getByLabelText("Under 30 min"));
@@ -444,7 +473,11 @@ describe("Explore page", () => {
 
     const user = userEvent.setup();
 
-    render(<Explore />);
+    render(
+      <MemoryRouter>
+        <Explore />
+      </MemoryRouter>,
+    );
 
     await user.click(screen.getByRole("button", { name: "Filters" }));
     await user.click(screen.getByLabelText("3-4"));
@@ -504,7 +537,11 @@ describe("Explore page", () => {
 
     const user = userEvent.setup();
 
-    render(<Explore />);
+    render(
+      <MemoryRouter>
+        <Explore />
+      </MemoryRouter>,
+    );
 
     await user.click(screen.getByRole("button", { name: "Filters" }));
     await user.click(screen.getByLabelText("Japanese"));
@@ -523,7 +560,11 @@ describe("Explore page", () => {
 
     const user = userEvent.setup();
 
-    render(<Explore />);
+    render(
+      <MemoryRouter>
+        <Explore />
+      </MemoryRouter>,
+    );
 
     await user.click(screen.getByRole("button", { name: "Filters" }));
 
@@ -581,7 +622,11 @@ describe("Explore page", () => {
 
     const user = userEvent.setup();
 
-    render(<Explore />);
+    render(
+      <MemoryRouter>
+        <Explore />
+      </MemoryRouter>,
+    );
 
     await user.click(screen.getByRole("button", { name: "Filters" }));
     await user.click(screen.getByLabelText("Easy"));

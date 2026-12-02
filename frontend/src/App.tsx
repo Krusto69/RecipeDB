@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import Explore from "./pages/Explore";
 import CreateRecipe from "./pages/CreateRecipe";
 import MyRecipes from "./pages/MyRecipes";
+import ViewRecipe from "./pages/ViewRecipe";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
             <Route path="/explore" element={<Explore />} />
             <Route path="/create-recipe" element={<CreateRecipe />} />
             <Route path="/my-recipes" element={<MyRecipes />} />
+            <Route path="/recipes/:recipeId" element={<ViewRecipe />} />
           </Routes>
         </main>
       </div>

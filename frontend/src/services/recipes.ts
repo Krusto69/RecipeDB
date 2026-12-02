@@ -20,3 +20,8 @@ export const createRecipe = async (
 export async function deleteRecipe(recipeId: number): Promise<void> {
   await api.delete(`/recipes/${recipeId}`);
 }
+
+export async function getRecipe(recipeId: number): Promise<Recipe> {
+  const response = await api.get<Recipe>(`/recipes/${recipeId}`);
+  return response.data;
+}
