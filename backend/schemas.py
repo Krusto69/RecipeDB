@@ -14,7 +14,7 @@ class StepCreate(BaseModel):
     instruction: str
 
 
-class RecipeCreate(BaseModel):
+class RecipeBase(BaseModel):
     name: str
     difficulty: str | None = None
     description: str | None = None
@@ -34,24 +34,12 @@ class RecipeCreate(BaseModel):
     tags: list[str] = Field(default_factory=list)
 
 
-class RecipeUpdate(BaseModel):
-    name: str | None = None
-    difficulty: str | None = None
-    description: str | None = None
-    prep_time: int | None = None
-    cook_time: int | None = None
-    servings: int | None = None
-    calories: Decimal | None = None
-    protein: Decimal | None = None
-    carbs: Decimal | None = None
-    fat: Decimal | None = None
-    fibre: Decimal | None = None
-    saturates: Decimal | None = None
-    salt: Decimal | None = None
-    image_path: str | None = None
-    ingredients: list[IngredientCreate] | None = None
-    steps: list[StepCreate] | None = None
-    tags: list[str] | None = None
+class RecipeCreate(RecipeBase):
+    pass
+
+
+class RecipeUpdate(RecipeBase):
+    pass
 
 
 class TagResponse(BaseModel):

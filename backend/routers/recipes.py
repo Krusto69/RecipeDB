@@ -80,13 +80,47 @@ def update_recipe(
     if recipe is None:
         raise HTTPException(status_code=404, detail="Recipe not found")
 
-    update_data = recipe_data.model_dump(exclude_unset=True)
+    if recipe.is_seeded:
+        raise HTTPException(
+            status_code=403,
+            detail="Seeded recipes cannot be edited.",
+        )
+
+    update_data = recipe_data.model_dump(exclude={"ingredients", "steps", "tags"})
 
     for field, value in update_data.items():
         setattr(recipe, field, value)
 
-    db.commit()
-    db.refresh(recipe)
+    recipe.ingredients.clear()
+    db.flush()
+
+    recipe.ingredients = [
+        RecipeIngredient(**ingredient.model_dump())
+        for ingredient in recipe_data.ingredients
+    ]
+
+    recipe.steps.clear()
+    db.flush()
+
+    recipe.steps = [RecipeStep(**step.model_dump()) for step in recipe_data.steps]
+
+    recipe.tags = []
+
+    for tag_name in recipe_data.tags:
+        tag = db.query(Tag).filter(Tag.name == tag_name).first()
+
+        if not tag:
+            tag = Tag(name=tag_name)
+            db.add(tag)
+
+        recipe.tags.append(tag)
+
+    try:
+        db.commit()
+        db.refresh(recipe)
+    except Exception:
+        db.rollback()
+        raise
 
     return recipe
 

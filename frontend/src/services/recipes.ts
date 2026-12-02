@@ -25,3 +25,12 @@ export async function getRecipe(recipeId: number): Promise<Recipe> {
   const response = await api.get<Recipe>(`/recipes/${recipeId}`);
   return response.data;
 }
+
+export async function updateRecipe(
+  recipeId: number,
+  recipeData: CreateRecipeData,
+): Promise<Recipe> {
+  const response = await api.put<Recipe>(`/recipes/${recipeId}`, recipeData);
+
+  return response.data;
+}

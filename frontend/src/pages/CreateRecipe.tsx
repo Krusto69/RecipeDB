@@ -1,10 +1,16 @@
-import { useState } from "react";
-import { createRecipe } from "../services/recipes";
+import { useState, useEffect } from "react";
+import { createRecipe, updateRecipe, getRecipe } from "../services/recipes";
 import type { CreateRecipeData } from "../types/Recipe";
-import { uploadImage, deleteImage } from "../services/images";
-import { useNavigate } from "react-router-dom";
+import { uploadImage, deleteImage, getImageUrl } from "../services/images";
+import { useNavigate, useParams } from "react-router-dom";
 
 function CreateRecipe() {
+  const [removeExistingImage, setRemoveExistingImage] = useState(false);
+  const { recipeId } = useParams();
+  const isEditing = Boolean(recipeId);
+  const [existingImagePath, setExistingImagePath] = useState<string | null>(
+    null,
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
   const [showSuccess, setShowSuccess] = useState(false);
@@ -82,13 +88,15 @@ function CreateRecipe() {
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    let imagePath: string | null = null;
+    let imagePath = removeExistingImage ? null : existingImagePath;
+    let newImageUploaded = false;
 
     try {
       setIsSubmitting(true);
       if (image) {
         const uploadedImage = await uploadImage(image);
         imagePath = uploadedImage.image_path;
+        newImageUploaded = true;
       }
       const recipeData: CreateRecipeData = {
         name,
@@ -124,24 +132,102 @@ function CreateRecipe() {
         tags,
         image_path: imagePath || null,
       };
-      await createRecipe(recipeData);
+      if (isEditing) {
+        await updateRecipe(Number(recipeId), recipeData);
+      } else {
+        await createRecipe(recipeData);
+      }
+      if (
+        isEditing &&
+        existingImagePath &&
+        (newImageUploaded || removeExistingImage)
+      ) {
+        try {
+          await deleteImage(existingImagePath);
+        } catch (error) {
+          console.error("Failed to delete old image:", error);
+        }
+      }
       setShowSuccess(true);
     } catch (error) {
       console.error("Failed to create recipe:", error);
       setErrorMessage(
         "Something went wrong while creating your recipe. Please try again.",
       );
-      if (imagePath) {
+      if (newImageUploaded && imagePath) {
         await deleteImage(imagePath);
       }
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  useEffect(() => {
+    if (!recipeId) return;
+
+    const fetchRecipe = async () => {
+      try {
+        const recipe = await getRecipe(Number(recipeId));
+
+        if (recipe.is_seeded) {
+          navigate("/my-recipes", { replace: true });
+          return;
+        }
+
+        setName(recipe.name);
+        setDifficulty(recipe.difficulty ?? "");
+        setDescription(recipe.description ?? "");
+        setPrepTime(recipe.prep_time?.toString() ?? "");
+        setCookTime(recipe.cook_time?.toString() ?? "");
+        setServings(recipe.servings?.toString() ?? "");
+
+        setNutrition({
+          calories: recipe.calories?.toString() ?? "",
+          protein: recipe.protein?.toString() ?? "",
+          carbs: recipe.carbs?.toString() ?? "",
+          fat: recipe.fat?.toString() ?? "",
+          fibre: recipe.fibre?.toString() ?? "",
+          saturates: recipe.saturates?.toString() ?? "",
+          salt: recipe.salt?.toString() ?? "",
+        });
+
+        setTags(recipe.tags.map((tag) => tag.name));
+
+        setIngredients(
+          recipe.ingredients.length
+            ? recipe.ingredients.map((ingredient) => ({
+                ingredient_name: ingredient.ingredient_name,
+                quantity: ingredient.quantity?.toString() ?? "",
+                unit: ingredient.unit ?? "",
+              }))
+            : [{ ingredient_name: "", quantity: "", unit: "" }],
+        );
+
+        setSteps(
+          recipe.steps.length
+            ? [...recipe.steps]
+                .sort((a, b) => a.step_number - b.step_number)
+                .map((step) => step.instruction)
+            : [""],
+        );
+
+        setExistingImagePath(recipe.image_path);
+        if (recipe.image_path) {
+          setImagePreview(getImageUrl(recipe));
+        }
+      } catch (error) {
+        console.error("Failed to fetch recipe:", error);
+        setErrorMessage("Failed to load recipe. Please try again.");
+      }
+    };
+
+    fetchRecipe();
+  }, [recipeId]);
+
   return (
     <div className="create-recipe">
       <header className="create-recipe-header">
-        <h1>Create a recipe</h1>
+        <h1>{isEditing ? "Edit Recipe" : "Create a Recipe"}</h1>
       </header>
 
       <form className="recipe-form" onSubmit={handleSubmit}>
@@ -257,6 +343,7 @@ function CreateRecipe() {
                 onClick={() => {
                   setImage(null);
                   setImagePreview(null);
+                  setRemoveExistingImage(true);
                 }}
               >
                 Remove image
@@ -498,15 +585,27 @@ function CreateRecipe() {
           </button>
 
           <button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Saving..." : "Save Recipe"}
+            {isSubmitting
+              ? "Saving..."
+              : isEditing
+                ? "Save Changes"
+                : "Save Recipe"}
           </button>
         </div>
       </form>
       {showSuccess && (
         <div className="modal-overlay">
           <div className="modal success-modal">
-            <h2>Recipe created successfully!</h2>
-            <p>Your recipe has been saved to your collection.</p>
+            <h2>
+              {isEditing
+                ? "Recipe updated successfully!"
+                : "Recipe created successfully!"}
+            </h2>
+            <p>
+              {isEditing
+                ? "Your changes have been saved."
+                : "Your recipe has been saved to your collection."}
+            </p>
             <button onClick={() => navigate("/")}>Back to Home</button>
           </div>
         </div>

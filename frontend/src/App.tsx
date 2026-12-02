@@ -12,7 +12,6 @@ function App() {
     <BrowserRouter>
       <div className="app-layout">
         <Sidebar />
-
         <main className="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
@@ -20,6 +19,7 @@ function App() {
             <Route path="/create-recipe" element={<CreateRecipe />} />
             <Route path="/my-recipes" element={<MyRecipes />} />
             <Route path="/recipes/:recipeId" element={<ViewRecipe />} />
+            <Route path="/recipes/:recipeId/edit" element={<CreateRecipe />} />
           </Routes>
         </main>
       </div>

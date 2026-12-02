@@ -49,7 +49,11 @@ function RecipeCard({
               View
             </button>
           )}
-          {showEdit && <button>Edit</button>}
+          {showEdit && !recipe.is_seeded && (
+            <button onClick={() => navigate(`/recipes/${recipe.id}/edit`)}>
+              Edit
+            </button>
+          )}
           {showDelete && (
             <button onClick={() => setShowDeleteModal(true)}>Delete</button>
           )}
