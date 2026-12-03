@@ -10,7 +10,7 @@ interface RecipeCardProps {
   showView?: boolean;
   showEdit?: boolean;
   showDelete?: boolean;
-  onDelete: (recipeId: number) => void;
+  onDelete?: (recipeId: number) => void;
 }
 
 function RecipeCard({
