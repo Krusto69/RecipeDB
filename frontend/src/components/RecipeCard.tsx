@@ -55,12 +55,12 @@ function RecipeCard({
               Edit
             </button>
           )}
-          {showDelete && (
+          {showDelete && onDelete && (
             <button onClick={() => setShowDeleteModal(true)}>Delete</button>
           )}
         </div>
       </div>
-      {showDeleteModal && (
+      {showDeleteModal && onDelete && (
         <DeleteRecipeModal
           recipe={recipe}
           onClose={() => setShowDeleteModal(false)}
