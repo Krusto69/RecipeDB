@@ -1,0 +1,47 @@
+.recipe-card {
+  display: flex;
+  gap: 24px;
+  padding: 16px;
+  background-color: var(--color-surface);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.recipe-details,
+.recipe-description {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.recipe-image {
+  width: 200px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.recipe-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.recipe-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.recipe-actions button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.recipe-actions button:hover {
+  opacity: 0.8;
+}

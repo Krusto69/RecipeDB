@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import "./Sidebar.css";
 
 function Sidebar() {
   return (
@@ -15,9 +16,6 @@ function Sidebar() {
           </li>
           <li>
             <Link to="/my-recipes">My Recipes</Link>
-          </li>
-          <li>
-            <Link to="/saved">Saved Recipes</Link>
           </li>
           <li>
             <Link to="/create-recipe">Create Recipe</Link>

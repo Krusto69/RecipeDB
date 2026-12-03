@@ -4,6 +4,7 @@ import type { Recipe } from "../types/Recipe";
 import RecipeCard from "../components/RecipeCard";
 import { getTags } from "../services/tags";
 import type { Tag } from "../types/Tag";
+import "./Explore.css";
 
 function Explore() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -263,7 +264,7 @@ function Explore() {
                 onChange={(e) => setTagSearch(e.target.value)}
               />
 
-              <div className="tag-list">
+              <div className="filter-tag-list">
                 {tags
                   .filter((tag) =>
                     tag.name.toLowerCase().includes(tagSearch.toLowerCase()),
@@ -304,7 +305,7 @@ function Explore() {
                       );
                     }}
                   >
-                    {tag.name} ×
+                    {tag.name} x
                   </button>
                 ))}
 

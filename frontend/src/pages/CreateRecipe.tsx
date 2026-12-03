@@ -3,6 +3,7 @@ import { createRecipe, updateRecipe, getRecipe } from "../services/recipes";
 import type { CreateRecipeData } from "../types/Recipe";
 import { uploadImage, deleteImage, getImageUrl } from "../services/images";
 import { useNavigate, useParams } from "react-router-dom";
+import "./CreateRecipe.css";
 
 function CreateRecipe() {
   const [removeExistingImage, setRemoveExistingImage] = useState(false);
@@ -467,7 +468,7 @@ function CreateRecipe() {
             </button>
           </div>
 
-          <div className="tag-list">
+          <div className="recipe-tag-list">
             {tags.map((tag) => (
               <div className="tag-chip" key={tag}>
                 <span>{tag}</span>
@@ -487,7 +488,7 @@ function CreateRecipe() {
           <h2>Nutrition information</h2>
           <p>All values are per serving.</p>
 
-          <div className="nutrition-grid">
+          <div className="nutrition-form-grid">
             <div className="form-group">
               <label htmlFor="calories">Calories (kcal)</label>
               <input

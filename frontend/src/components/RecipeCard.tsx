@@ -3,6 +3,7 @@ import type { Recipe } from "../types/Recipe";
 import { useState } from "react";
 import DeleteRecipeModal from "./DeleteRecipeModal.tsx";
 import { useNavigate } from "react-router-dom";
+import "./RecipeCard.css";
 
 interface RecipeCardProps {
   recipe: Recipe;

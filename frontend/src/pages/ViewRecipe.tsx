@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { getRecipe } from "../services/recipes";
 import type { Recipe } from "../types/Recipe";
 import { getImageUrl } from "../services/images";
+import "./ViewRecipe.css";
+
 function ViewRecipe() {
   const { recipeId } = useParams();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
@@ -78,7 +80,7 @@ function ViewRecipe() {
 
       <section className="nutrition-section">
         <h2>Nutrition (per serving)</h2>
-        <div className="nutrition-grid">
+        <div className="recipe-nutrition-grid">
           <p>Calories: {recipe.calories ?? "—"} kcal</p>
           <p>Protein: {recipe.protein ?? "—"} g</p>
           <p>Carbs: {recipe.carbs ?? "—"} g</p>
