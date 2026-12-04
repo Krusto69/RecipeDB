@@ -3,6 +3,8 @@ import { getRecipes } from "../services/recipes";
 import type { Recipe } from "../types/Recipe";
 import RecipeCard from "../components/RecipeCard";
 import { Link } from "react-router-dom";
+import SearchBar from "../components/SearchBar";
+import "./MyRecipes.css";
 
 function MyRecipes() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -43,13 +45,7 @@ function MyRecipes() {
   return (
     <>
       <header className="feed-header">
-        <input
-          type="text"
-          placeholder="Search your recipes..."
-          className="search-bar"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
+        <SearchBar searchQuery={searchQuery} onChange={setSearchQuery} />
       </header>
       <div>
         {error ? (

@@ -1,0 +1,15 @@
+.search-bar {
+  width: 500px;
+  padding: 12px 16px;
+  border: 1px solid #d5d5cd;
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 16px;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.search-bar:focus {
+  outline: 2px solid #879b8e;
+  border-color: transparent;
+}

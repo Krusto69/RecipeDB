@@ -1,0 +1,84 @@
+.filter-button {
+  padding: 12px 20px;
+  border: 1px solid #d5d5cd;
+  border-radius: 8px;
+  background-color: white;
+  font-size: 16px;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.filter-button:hover {
+  background-color: #eeeeea;
+}
+
+.filter-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding: 24px;
+  margin-bottom: 24px;
+  background-color: white;
+  border-radius: 8px;
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+.filter-group h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.filter-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-tag-list {
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #d5d5cd;
+  border-radius: 6px;
+}
+
+.selected-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+.selected-filter-list button {
+  padding: 6px 12px;
+  border: 1px solid #d5d5cd;
+  border-radius: 20px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.selected-filter-list button:hover {
+  background-color: #eeeeea;
+}
+
+.recipe-filters {
+  display: contents;
+}
+
+/* .selected-filters {
+  max-height: 243px;
+} */

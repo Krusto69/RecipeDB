@@ -1,7 +1,7 @@
 .sidebar {
-  width: 240px;
+  flex: 0 0 200px;
   min-height: 100vh;
-  padding: 24px;
+  padding: 1.5rem;
   background-color: var(--color-primary);
   color: var(--color-surface);
 }
@@ -9,23 +9,21 @@
 .sidebar ul {
   list-style: none;
   padding: 0;
-  margin-top: 32px;
 }
 
 .sidebar li {
-  padding: 12px 0;
-  margin-bottom: 8px;
+  padding: 0.75rem 0;
+  margin-bottom: 0.5rem;
 }
 
 .sidebar-link {
   width: 100%;
-  padding: 12px;
+  padding: 0.75rem;
   border: none;
   border-radius: 6px;
   background: transparent;
   color: inherit;
   text-align: left;
-  font-size: 16px;
 }
 
 .sidebar-link:hover {

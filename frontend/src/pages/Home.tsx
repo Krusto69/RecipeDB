@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { getRecipes } from "../services/recipes";
 import type { Recipe } from "../types/Recipe";
 import RecipeCard from "../components/RecipeCard";
+import SearchBar from "../components/SearchBar";
 
 function Home() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -32,13 +33,7 @@ function Home() {
   return (
     <>
       <header className="feed-header">
-        <input
-          type="text"
-          placeholder="Search recipes..."
-          className="search-bar"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
+        <SearchBar searchQuery={searchQuery} onChange={setSearchQuery} />
       </header>
 
       <div>

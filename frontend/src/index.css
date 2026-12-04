@@ -25,24 +25,12 @@ button {
 }
 
 .feed-header {
-  display: flex;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  justify-content: start;
+  align-items: start;
   gap: 16px;
   margin-bottom: 32px;
-}
-
-.search-bar {
-  width: 500px;
-  padding: 12px 16px;
-  border: 1px solid #d5d5cd;
-  border-radius: 8px;
-  background-color: #ffffff;
-  font-size: 16px;
-}
-
-.search-bar:focus {
-  outline: 2px solid #879b8e;
-  border-color: transparent;
 }
 
 .modal-overlay {
