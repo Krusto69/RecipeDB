@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+import backend.events
 from backend.routers import images, ingredients, ratings, recipes, steps, tags
 
 app = FastAPI()
