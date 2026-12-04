@@ -11,10 +11,6 @@ vi.mock("../services/recipes", () => ({
 }));
 
 vi.mock("../components/RecipeCard", () => ({
-  default: ({ recipe }: { recipe: Recipe }) => <div>{recipe.name}</div>,
-}));
-
-vi.mock("../components/RecipeCard", () => ({
   default: ({
     recipe,
     onDelete,
@@ -27,6 +23,10 @@ vi.mock("../components/RecipeCard", () => ({
       <button onClick={() => onDelete(recipe.id)}>Delete</button>
     </div>
   ),
+}));
+
+vi.mock("../services/tags", () => ({
+  getTags: vi.fn().mockResolvedValue([]),
 }));
 
 const mockGetRecipes = vi.mocked(getRecipes);
