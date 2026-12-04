@@ -134,7 +134,11 @@ function Explore() {
     <>
       <header className="feed-header">
         <RecipeFilters onChange={setFilters} />
-        <SearchBar searchQuery={searchQuery} onChange={setSearchQuery} />
+        <SearchBar
+          searchQuery={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="Search recipes..."
+        />
       </header>
 
       <div>

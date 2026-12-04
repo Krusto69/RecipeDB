@@ -45,7 +45,11 @@ function MyRecipes() {
   return (
     <>
       <header className="feed-header">
-        <SearchBar searchQuery={searchQuery} onChange={setSearchQuery} />
+        <SearchBar
+          searchQuery={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="Search your recipes..."
+        />
       </header>
       <div>
         {error ? (

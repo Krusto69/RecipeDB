@@ -33,7 +33,11 @@ function Home() {
   return (
     <>
       <header className="feed-header">
-        <SearchBar searchQuery={searchQuery} onChange={setSearchQuery} />
+        <SearchBar
+          searchQuery={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="Search recipes..."
+        />
       </header>
 
       <div>
